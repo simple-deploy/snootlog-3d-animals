@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Snootlog — Every dose, on time, every time.</title>
   <meta name="description"
-    content="Snootlog is the medication, vaccination, and vet-finding app built for pet parents. Launching August 2026.">
+    content="Snootlog is the medication, vaccination, and vet-finding app built for pet parents. Available on iOS and Android.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -1111,8 +1111,8 @@
       position: relative;
       overflow: hidden;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 56px;
       align-items: center;
     }
 
@@ -1238,30 +1238,23 @@
       transform: translateY(-3px) scale(1.03);
     }
 
-    .dl-store-btn.play {
+    .dl-store-btn.play,
+    .dl-store-btn.ios {
       background: #fff;
       color: #0a1a13;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
     }
 
-    .dl-store-btn.play:hover {
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
-    }
-
-    .dl-store-btn.ios {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1.5px solid rgba(255, 255, 255, 0.2);
-      color: rgba(255, 255, 255, 0.75);
-    }
-
+    .dl-store-btn.play:hover,
     .dl-store-btn.ios:hover {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
     }
 
     .dl-store-btn .btn-icon {
       font-size: 20px;
       line-height: 1;
+      display: inline-flex;
+      align-items: center;
     }
 
     .dl-store-btn .btn-text .sub {
@@ -1279,13 +1272,6 @@
       font-weight: 700;
     }
 
-    .dl-note {
-      margin-top: 18px;
-      font-size: 11.5px;
-      font-family: 'Space Mono', monospace;
-      color: rgba(255, 255, 255, 0.35);
-    }
-
     /* Right panel — QR card */
     .dl-qr-panel {
       position: relative;
@@ -1301,14 +1287,14 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(12px);
       border-radius: 28px;
-      padding: 32px 36px 28px;
+      padding: 28px 28px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       width: 100%;
-      max-width: 320px;
+      max-width: 336px;
       transition: transform 0.35s var(--bounce);
     }
 
@@ -1317,11 +1303,11 @@
     }
 
     .dl-qr-img-wrap {
-      width: 220px;
-      height: 220px;
+      width: 264px;
+      height: 264px;
       background: #fff;
-      border-radius: 18px;
-      padding: 10px;
+      border-radius: 20px;
+      padding: 12px;
       box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.25);
     }
 
@@ -1329,42 +1315,28 @@
       width: 100%;
       height: 100%;
       display: block;
-      border-radius: 10px;
+      border-radius: 8px;
       object-fit: contain;
+      image-rendering: pixelated;
     }
 
     .dl-qr-label {
       text-align: center;
     }
 
-    .dl-qr-label .platform {
-      font-size: 10px;
-      font-family: 'Space Mono', monospace;
-      letter-spacing: 0.06em;
-      color: rgba(255, 255, 255, 0.45);
-      text-transform: uppercase;
+    .dl-qr-label .action {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
       margin-bottom: 4px;
     }
 
-    .dl-qr-label .action {
-      font-size: 15px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .dl-qr-label .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(74, 222, 128, 0.15);
-      border: 1px solid rgba(74, 222, 128, 0.3);
-      color: #4ade80;
-      font-size: 10.5px;
+    .dl-qr-label .platform {
+      font-size: 11px;
       font-family: 'Space Mono', monospace;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-      margin-top: 6px;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.6);
+      text-transform: uppercase;
     }
 
     .dl-stats-row {
@@ -1428,6 +1400,11 @@
 
       .dl-store-row {
         flex-direction: column;
+      }
+
+      .dl-qr-img-wrap {
+        width: 220px;
+        height: 220px;
       }
     }
 
@@ -1976,6 +1953,11 @@
       .dl-store-row {
         flex-direction: column;
       }
+
+      .dl-qr-img-wrap {
+        width: 220px;
+        height: 220px;
+      }
     }
 
 
@@ -2504,7 +2486,7 @@
 
           <!-- Left: copy + store buttons -->
           <div class="dl-copy">
-            <div class="dl-eyebrow"><span class="dl-live-dot"></span>LIVE ON GOOGLE PLAY</div>
+            <div class="dl-eyebrow"><span class="dl-live-dot"></span>LIVE ON IOS &amp; ANDROID</div>
             <h2>Track every dose<br><em>from your pocket.</em></h2>
             <p>Stay on top of medications, vaccines, and vet visits with Snootlog — wherever life happens.</p>
 
@@ -2524,7 +2506,8 @@
                   <span class="main">Google Play</span>
                 </span>
               </a>
-              <a href="#" class="dl-store-btn ios" aria-label="Snootlog iOS — coming soon">
+              <!-- TODO: Replace href with your live Snootlog iOS App Store URL -->
+              <a href="#download" class="dl-store-btn ios" aria-label="Download Snootlog on the App Store">
                 <span class="btn-icon">
                   <svg width="20" height="20" viewBox="0 0 814 1000" fill="currentColor"
                     xmlns="http://www.w3.org/2000/svg">
@@ -2533,31 +2516,24 @@
                   </svg>
                 </span>
                 <span class="btn-text">
-                  <span class="sub">Coming soon</span>
+                  <span class="sub">Download on the</span>
                   <span class="main">App Store</span>
                 </span>
               </a>
             </div>
-
-            <p class="dl-note">// Android live · iOS launching soon</p>
           </div>
 
-          <!-- Right: QR + stats -->
+          <!-- Right: QR card -->
           <div class="dl-qr-panel">
             <div class="dl-qr-card">
               <div class="dl-qr-img-wrap">
-                <img src="./images/snootlog-qr.png" alt="QR code — scan to install Snootlog on Android" />
+                <img src="./images/snootlog-qr-code.png" alt="QR code — scan to download Snootlog on iOS and Android" />
               </div>
               <div class="dl-qr-label">
-                <div class="platform">Android · Google Play</div>
                 <div class="action">Scan to install</div>
-                <div class="status"><span
-                    style="width:6px;height:6px;border-radius:50%;background:#4ade80;display:inline-block;"></span>Live
-                  now</div>
+                <div class="platform">iOS &amp; Android</div>
               </div>
             </div>
-
-
           </div>
 
         </div>
@@ -2585,7 +2561,7 @@
         <div class="footer-col">
           <h4>Info</h4>
           <a href="#vaccinations">Dose History</a>
-          <a href="#download">Google Play</a>
+          <a href="#download">iOS &amp; Android</a>
         </div>
       </div>
       <div class="footer-bottom">
